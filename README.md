@@ -70,9 +70,12 @@ adb install -r cerrar-whatsapp.apk
 
 ### 3. Turn on the accessibility service
 
-On the watch: **Settings → Accessibility → Close WhatsApp → turn on**, and accept the warning. (With `adb`, see [System settings it changes](#system-settings-it-changes).)
+On the watch: **Settings → Accessibility → Installed apps → Close WhatsApp → turn on**, and accept the warning. (With `adb`, see [System settings it changes](#system-settings-it-changes).)
 
-<!-- ACCESSIBILITY-SCREENSHOTS -->
+<p align="center">
+  <img src="docs/accessibility-steps.png" alt="Settings, then Accessibility, then Installed apps, then Close WhatsApp (watch in Spanish)" width="720">
+  <br><sub>Settings → Accessibility → Installed apps → Close WhatsApp (screenshots from a watch set to Spanish)</sub>
+</p>
 
 That's it. You can turn wireless debugging off again.
 
@@ -211,7 +214,9 @@ Para tener en cuenta:
   adb install -r cerrar-whatsapp.apk
   ```
 
-**3. Activá el servicio de accesibilidad.** En el reloj: **Ajustes → Accesibilidad → Close WhatsApp → activar**, y aceptá el aviso (ver las capturas en [Install](#3-turn-on-the-accessibility-service)).
+**3. Activá el servicio de accesibilidad.** En el reloj: **Ajustes → Accesibilidad → Apps instaladas → Close WhatsApp → activar**, y aceptá el aviso.
+
+<p align="center"><img src="docs/accessibility-steps.png" alt="Ajustes, Accesibilidad, Apps instaladas, Close WhatsApp" width="720"></p>
 
 Listo. Ya podés apagar la depuración inalámbrica.
 

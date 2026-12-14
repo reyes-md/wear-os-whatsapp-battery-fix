@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Cerrar WhatsApp</string>
-    <string name="acc_desc">Cierra WhatsApp del todo apenas salís de él: solo mira qué app está en pantalla y toca Detener y Aceptar en la pantalla de WhatsApp de Ajustes. No lee mensajes ni contenido de otras apps.</string>
+    <string name="app_name">Close WhatsApp</string>
+    <string name="acc_desc">Fully stops WhatsApp as soon as you leave it, so it doesn\'t drain the battery in the background. It only checks which app is on screen and taps Force stop and OK on WhatsApp\'s App info screen in Settings. It doesn\'t read your messages or the content of other apps.</string>
 </resources>

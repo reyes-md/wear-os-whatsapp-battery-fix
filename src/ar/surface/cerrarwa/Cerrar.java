@@ -19,10 +19,10 @@ public class Cerrar extends Activity {
                 abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(abrir);
             } else {
-                Toast.makeText(this, "WhatsApp no está instalado", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "WhatsApp is not installed", Toast.LENGTH_LONG).show();
             }
         } catch (Exception e) {
-            Toast.makeText(this, "No se pudo abrir WhatsApp", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Couldn't open WhatsApp", Toast.LENGTH_LONG).show();
         }
         finish();
     }

@@ -1,0 +1,8 @@
+# Compilación
+out/
+*.apk
+*.idsig
+
+# Clave de firma: cada uno genera la suya con build.sh. Nunca subirla.
+*.keystore
+*.jks

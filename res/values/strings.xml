@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cerrar WhatsApp</string>
+    <string name="acc_desc">Cierra WhatsApp del todo cuando salís de él o con el doble toque: solo mira qué app está en pantalla y toca Detener y Aceptar en la pantalla de WhatsApp de Ajustes. No lee mensajes ni contenido de otras apps.</string>
+</resources>

@@ -5,8 +5,6 @@
 Tested on **Samsung Galaxy Watch Ultra** (One UI 8 Watch, Wear OS 6). It should work on other Galaxy Watch models (Watch4, 5, 6, 7, 8) and other Wear OS watches; see [Compatibility](#compatibility).
 
 > Unofficial personal project. Not affiliated with WhatsApp or Meta.
->
-> 🇪🇸 [Versión en español más abajo](#en-español).
 
 **[⬇ Download the latest APK](../../releases/latest)**
 
@@ -39,6 +37,38 @@ The only thing that really stops it is **Force stop**: a force-stopped app gets 
 - It only reads the content of WhatsApp's App info screen in Settings, and only while closing it.
 - It only taps buttons whose text is exactly "Force stop"/"Detener" and "OK"/"Aceptar", and only confirms if the dialog is asking to force stop.
 - It requests no permissions at all (no internet, nothing).
+
+### Accessibility service details
+
+Everything the app does goes through one accessibility service, `Auto` ([`Auto.java`](src/ar/surface/cerrarwa/Auto.java), config in [`accesibilidad.xml`](res/xml/accesibilidad.xml)):
+
+| Setting | Value | Why |
+|---|---|---|
+| Event types (idle) | `typeWindowStateChanged` only | To know which app is on screen. No other events while idle, so it barely uses battery. |
+| Event types (while closing) | adds `typeWindowContentChanged` | Switched on at runtime with `setServiceInfo()` only while it's closing WhatsApp, so it can follow the Settings screen as it scrolls and the dialog appears. Switched off again right after. |
+| `canRetrieveWindowContent` | `true` | To find the "Force stop" and "OK" buttons on WhatsApp's App info screen. Its code only reads windows from the Settings app. |
+| `flagRetrieveInteractiveWindows` | on | To check whether WhatsApp is still on screen (for example under a notification) before closing it. It only looks at each window's package name. |
+| `packageNames` | not set (all apps) | Needed to tell "left WhatsApp for the watch face" apart from "switched to another app". It only uses the package name of the app on screen. |
+| Feedback type | `feedbackGeneric` | It doesn't speak or vibrate. |
+| Overlay | `TYPE_ACCESSIBILITY_OVERLAY` | The black cover with the WhatsApp logo. Accessibility services can draw it without the "display over other apps" permission. It blocks touches. |
+| Global actions | `BACK`, `HOME` | To leave Settings and go back to where you were. |
+
+#### System settings it changes on the watch
+
+Turning the service on changes only these two settings (that's what the adb commands in [Install](#install) do, and what the watch's Accessibility menu does too):
+
+| Setting | Value |
+|---|---|
+| `secure enabled_accessibility_services` | `ar.surface.cerrarwa/ar.surface.cerrarwa.Auto` |
+| `secure accessibility_enabled` | `1` |
+
+The app itself never changes any system setting. To turn it off, disable it in **Settings → Accessibility**, or:
+
+```bash
+adb shell settings delete secure enabled_accessibility_services   # also turns off any other accessibility service
+```
+
+> ⚠️ The `settings put` command in [Install](#install) **replaces** the list of enabled accessibility services. If you already use another one (TalkBack, for example), turn this one on from the watch's Accessibility menu instead.
 
 ## Install
 
@@ -102,27 +132,6 @@ It produces `cerrar-whatsapp.apk`. The first run creates a local signing key, `f
 
 - It depends on the text and layout of the watch's Settings screen; a system update could change them.
 - While you're using WhatsApp, it drains battery as usual. This only stops the drain while you're not using it.
-
----
-
-## En español
-
-### ¿WhatsApp te gasta la batería del reloj? Acá hay un arreglo
-
-Una app mínima para relojes **Wear OS** que **detiene WhatsApp del todo apenas salís de él**, para que deje de gastar batería en segundo plano. No necesita root. Probada en **Galaxy Watch Ultra**.
-
-**[⬇ Descargar el APK](../../releases/latest)**
-
-**El problema:** en un Galaxy Watch Ultra, WhatsApp era lo que más batería gastaba: **28% del consumo** en 10 horas, aunque se usó solo unos segundos. Restringir el segundo plano no sirve, porque Android levanta la restricción cada vez que abrís la app y Google lo sigue despertando con cada mensaje. Lo único que lo frena es **forzar la detención**, y esta app lo hace sola.
-
-**Cómo funciona:**
-- Cuando salís de WhatsApp a la carátula, al menú o a los tiles, abre la pantalla de WhatsApp en Ajustes, toca **Detener** y **Aceptar**, y te devuelve adonde estabas. Tarda alrededor de un segundo.
-- Mientras tanto tapa la pantalla con el logo de WhatsApp, que bloquea los toques.
-- No lo cierra si pasás a otra app, ni si llega una notificación emergente mientras lo usás.
-- Las notificaciones siguen llegando, reflejadas desde el teléfono por Galaxy Wearable.
-- No lee mensajes ni el contenido de otras apps, y no pide ningún permiso.
-
-**Instalar:** con la depuración inalámbrica activada en el reloj, seguí los pasos de [Install](#install). El servicio también se activa desde el reloj, en **Ajustes → Accesibilidad → Cerrar WhatsApp**.
 
 ## License
 
